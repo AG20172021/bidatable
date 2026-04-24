@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidATable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <h1 class="logo">BidATable</h1>
+                <button id="admin-toggle" class="admin-toggle">Restaurant Admin</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Home/Search Page -->
+            <section id="home-page" class="page active">
+                <div class="hero">
+                    <h2>Find the perfect table</h2>
+                    <p>Discover restaurants and reserve your spot — with option to pay for premium times</p>
+                    <form id="search-form" class="search-form">
+                        <div class="search-group">
+                            <input type="text" id="location" placeholder="Location" required>
+                        </div>
+                        <div class="search-group">
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="search-group">
+                            <input type="number" id="party-size" min="1" placeholder="Party size" required>
+                        </div>
+                        <button type="submit" class="cta-primary">Find Tables</button>
+                    </form>
+                </div>
+                
+                <div class="featured-section">
+                    <h2>Featured Restaurants</h2>
+                    <div id="restaurants-grid" class="restaurants-grid">
+                        <!-- Restaurant cards will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Restaurant Detail Page -->
+            <section id="detail-page" class="page">
+                <div class="detail-header">
+                    <button class="back-btn" onclick="goBack()">← Back</button>
+                    <h2 id="restaurant-name"></h2>
+                </div>
+                <div id="restaurant-detail" class="restaurant-detail">
+                    <!-- Restaurant detail content will be injected here -->
+                </div>
+            </section>
+
+            <!-- Checkout Page -->
+            <section id="checkout-page" class="page">
+                <div class="checkout-header">
+                    <button class="back-btn" onclick="goBack()">← Back</button>
+                    <h2>Checkout</h2>
+                </div>
+                <div id="checkout-content" class="checkout-content">
+                    <!-- Checkout content will be injected here -->
+                </div>
+            </section>
+
+            <!-- Confirmation Page -->
+            <section id="confirmation-page" class="page">
+                <div class="confirmation-content">
+                    <div class="checkmark">✓</div>
+                    <h2>Reservation Confirmed!</h2>
+                    <p id="booking-ref">Reference: <span id="ref-number"></span></p>
+                    <div id="reservation-summary"></div>
+                    <button class="cta-primary" onclick="addToWallet()">Add to Apple Wallet</button>
+                    <button class="cta-secondary" onclick="goHome()">Back to Home</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Admin Panel (hidden by default) -->
+        <aside id="admin-panel" class="admin-panel">
+            <div class="admin-header">
+                <h2>Restaurant Admin</h2>
+                <button id="close-admin" class="close-btn">×</button>
+            </div>
+            <div class="admin-content">
+                <div class admin-section>
+                    <h3>Manage Time Slots</h3>
+                    <div id="slot-management">
+                        <!-- Slot management UI will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Modals -->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <h2 id="payment-title">Payment</h2>
+                <div id="payment-form"></div>
+            </div>
+        </div>
+
+        <div id="confirm-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <h2>Confirm Reservation</h2>
+                <p id="confirm-message"></p>
+                <div class="modal-actions">
+                    <button class="cta-secondary" onclick="hideModal('confirm-modal')">Cancel</button>
+                    <button class="cta-primary" onclick="confirmFreeReservation()">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
